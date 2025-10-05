@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpiceHub — Warm Food, Warm Welcome</title>
+  <meta name="description" content="SpiceHub Restaurant — tasty food, honest prices. Menu, contact, order QR and map." />
+  <style>
+    :root{
+      --accent:#d35400;
+      --accent-dark:#b34700;
+      --muted:#666;
+      --card-bg: #fff;
+      --page-bg: #faf7f4;
+      --glass: rgba(255,255,255,0.85);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--page-bg);color:#111;line-height:1.45}
+    header{background-image:url('https://source.unsplash.com/1600x900/?restaurant,food');background-size:cover;background-position:center;color:white;padding:64px 16px}
+    .overlay{background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));padding:48px;border-radius:12px;max-width:1200px;margin:auto}
+    .brand{display:flex;align-items:center;gap:16px}
+    .brand h1{margin:0;font-size:clamp(22px,3vw,36px);letter-spacing:0.5px}
+    .tag{color:#ffd9b3;font-weight:600}
+    nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+    a.btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    main{max-width:1200px;margin:28px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    .card{background:var(--card-bg);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(15,15,15,0.08)}
+
+    /* Menu list */
+    .menu-section h2{margin-top:0}
+    .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .item{display:flex;gap:12px;align-items:center;border-radius:10px;padding:10px;background:linear-gradient(180deg, #fff, #fff);}
+    .thumb{width:84px;height:64px;border-radius:8px;overflow:hidden;flex-shrink:0}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .info{flex:1}
+    .info h3{margin:0;font-size:16px}
+    .price{font-weight:700;color:var(--accent)}
+    .desc{font-size:13px;color:var(--muted)}
+
+    /* Right column */
+    .contact .qr{display:block;margin:8px 0;width:100%;max-width:240px}
+    .contact p{margin:8px 0}
+    .address{font-size:14px}
+
+    footer{max-width:1200px;margin:28px auto;padding:24px 16px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      header{padding:36px 12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="overlay">
+      <div class="brand">
+        <div style="width:64px;height:64px;border-radius:12px;overflow:hidden;border:3px solid rgba(255,255,255,0.25)">
+          <img src="https://source.unsplash.com/400x400/?spices" alt="logo" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div>
+          <h1>SpiceHub Restaurant</h1>
+          <div class="tag">Authentic tastes • Fresh ingredients • Great value</div>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#menu">Menu</a>
+        <a class="btn" href="#order">Order / Pay</a>
+        <a class="btn" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card menu-section" id="menu">
+        <h2>Our Menu — Popular picks</h2>
+        <p style="color:var(--muted);margin-top:8px">Tap any item to see details or add to cart (demo). Prices shown are in INR.</p>
+
+        <div class="menu" style="margin-top:14px">
+          <!-- Sample items -->
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?butter-chicken" alt="Butter Chicken"></div>
+            <div class="info">
+              <h3>Butter Chicken</h3>
+              <div class="desc">Creamy tomato gravy with tender chicken — 250g</div>
+            </div>
+            <div class="price">₹220</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?paneer-tikka" alt="Paneer Tikka"></div>
+            <div class="info">
+              <h3>Paneer Tikka (Veg)</h3>
+              <div class="desc">Charred cottage cheese with spices — 200g</div>
+            </div>
+            <div class="price">₹180</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?biryani" alt="Biryani"></div>
+            <div class="info">
+              <h3>Hyderabadi Biryani</h3>
+              <div class="desc">Aromatic long-grain rice layered with spices & meat — single plate</div>
+            </div>
+            <div class="price">₹260</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?pizza" alt="Pizza"></div>
+            <div class="info">
+              <h3>Margherita Pizza (10")</h3>
+              <div class="desc">Classic cheese & tomato. Thin crust option available</div>
+            </div>
+            <div class="price">₹320</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?burger" alt="Burger"></div>
+            <div class="info">
+              <h3>SpiceHub Burger</h3>
+              <div class="desc">Juicy chicken patty, salad, signature sauce</div>
+            </div>
+            <div class="price">₹150</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?dosa" alt="Dosa"></div>
+            <div class="info">
+              <h3>Masala Dosa</h3>
+              <div class="desc">Crispy dosa stuffed with spiced potato — served with chutney</div>
+            </div>
+            <div class="price">₹90</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?salad" alt="Salad"></div>
+            <div class="info">
+              <h3>Seasonal Salad</h3>
+              <div class="desc">Fresh greens, nuts & house dressing — bowl</div>
+            </div>
+            <div class="price">₹120</div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://source.unsplash.com/400x300/?gulab-jamun" alt="Dessert"></div>
+            <div class="info">
+              <h3>Gulab Jamun (2 pcs)</h3>
+              <div class="desc">Warm syrupy dessert</div>
+            </div>
+            <div class="price">₹70</div>
+          </article>
+
+        </div>
+
+        <!-- Extras -->
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="padding:12px;background:#fff;min-width:200px">Covers: Dine-in | Takeaway | Delivery</div>
+          <div class="card" style="padding:12px;background:#fff;min-width:200px">Offers: Student 10% off (show ID)</div>
+          <div class="card" style="padding:12px;background:#fff;min-width:200px">GST included in prices</div>
+        </div>
+      </section>
+
+      <aside class="card contact" id="order">
+        <h2>Order & Payment</h2>
+        <p class="desc">Scan the QR or use the phone/UPI ID below to pay. After payment, call us to confirm your order.</p>
+
+        <img class="qr" src="https://via.placeholder.com/240x240.png?text=QR+Code+Scan+to+Pay" alt="QR to pay">
+
+        <p><strong>Phone / Cash-on-delivery:</strong><br>+91 98765 43210</p>
+        <p><strong>UPI ID for transfer:</strong><br>spicehub@upi</p>
+        <p style="font-size:13px;color:var(--muted)">Example: Pay ₹520 for order #12345 then call to confirm. Keep payment screenshot.</p>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eee">
+        <h3 style="margin:8px 0">Opening Hours</h3>
+        <p class="desc">Mon–Sun: 11:00 AM — 11:00 PM</p>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eee">
+        <h3 style="margin:8px 0">Find Us</h3>
+        <p class="address"><strong>SpiceHub Restaurant</strong><br>123 Spice Lane, Colaba, Mumbai, Maharashtra, 400005</p>
+
+        <!-- Google Maps embed (works without API key using the query param) -->
+        <div style="width:100%;height:200px;border-radius:10px;overflow:hidden;margin-top:8px">
+          <iframe width="100%" height="100%" frameborder="0" style="border:0"
+            src="https://maps.google.com/maps?q=123+Spice+Lane,+Colaba,+Mumbai&output=embed" allowfullscreen></iframe>
+        </div>
+
+        <p style="margin-top:12px;font-size:13px;color:var(--muted)">Click <a href="https://www.google.com/maps/search/?api=1&query=123+Spice+Lane,+Colaba,+Mumbai" target="_blank" rel="noopener">here</a> to open in Google Maps.</p>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="tel:+919876543210">Call Now</a>
+          <a class="btn" href="#menu">View Menu</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Info / terms -->
+    <section style="margin-top:18px" class="card">
+      <h3>Important information</h3>
+      <ul style="color:var(--muted);margin-top:8px">
+        <li>Allergen note: Please inform staff about allergies (nuts, dairy, gluten, etc.).</li>
+        <li>Delivery radius: 8 km (may vary during peak hours) — call for availability.</li>
+        <li>Payments: We accept UPI and cash. Card payments at table (if available).</li>
+        <li>Cancellation & refund policy: Orders can be changed within 5 minutes of placement—refunds per management discretion.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© <strong>SpiceHub Restaurant</strong> — 2025</div>
+    <div style="text-align:right">Contact: <a href="tel:+919876543210">+91 98765 43210</a> • Email: hello@spicehub.example</div>
+  </footer>
+
+  <script>
+    // Small JS to demonstrate interactivity: show item details on click
+    document.querySelectorAll('.item').forEach(it=>{
+      it.style.cursor='pointer'
+      it.addEventListener('click',()=>{
+        const name = it.querySelector('h3').innerText
+        const price = it.querySelector('.price').innerText
+        alert(name + ' — ' + price + '\n\nTo order: call +91 98765 43210 or scan the QR to pay.')
+      })
+    })
+  </script>
+</body>
+</html>
